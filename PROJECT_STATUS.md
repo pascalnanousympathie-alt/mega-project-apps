@@ -4440,3 +4440,69 @@ Evidence scope: central status/runbook on the existing status branch; exact defa
 - PASS — no source-code patch, merge, production deployment/promotion, DB/OAuth/payment/wallet mutation, secret read/rotation, security-gate weakening or destructive action occurred. No Railway, TinyFish or Desktop Commander was used; noVNC was not restarted.
 - PASS — no local worktree was accessed or mutated. Existing dirty worktrees remain untouched; no reset, clean, stash, rebase, pull, overwrite or local commit was performed.
 - Next actions: keep PR #9 as the sole exact-fingerprint Gitleaks candidate for owner review; obtain read-only Buildkite #405 job logs before resolving its separate Gitleaks/Trivy failures; retain 120 FPS BLOCKED until a new same-build/same-scene Ramus capture isolates the frame-interval gap; keep Mada Commander DB/OAuth readiness blocked until owner-approved configuration evidence exists; run Grok MCP doctor only when an authorized Termux/PRoot computer is actually connected.
+
+
+## 2026-11-29 08:22 EAT — evidence-first daily coordination
+
+### Central control plane and exact repository refs
+
+- PASS — read `PROJECT_STATUS.md` from `ops/central-project-status-20261020` before update; prior blob SHA `5ff3e27e88b53367aadfc416fe959d5e4b4d7384`, prior branch HEAD `30a66c7158771c5e8f0296c97115723d49c9e94b`.
+- PASS — read `PARALLEL_ORCHESTRATION_RUNBOOK.md`; blob SHA remains `9363b68a2065573fa72cd100c66103ac2bcc6b64`. No runbook edit was required.
+- PASS — exact GitHub branch refs rechecked:
+  - mega-project-apps / main: `3b86e64019dfe2d1945b5d44a09bc25d50f55279`
+  - mega-project-apps / status: `30a66c7158771c5e8f0296c97115723d49c9e94b`
+  - LudoMada / main: `158d77d3443564bb3774ee5949b09f1309d1132b`
+  - LudoMada / `fix/gles3-frame-telemetry-b26f9c4`: `1c80b86ed989999b120466a6544af4aeb4dbd74e`
+  - Nanoumada / main: `7acac6037b574160d60dd7b58fe0de96c7d63578`
+  - Nanou Browser Android / `android-alternative`: `a504f7fcd18cd190a12dfee47a44a7d23d496900`
+  - Nanou Browser web agent / `feat/cloud-browser-agent-mcp`: `b65a2f700eb8cc434ed94f76cefadafa6b67113e`
+  - RamiMada / main: `fe3152c0847e5ae87337352d00974a33ed9ec5b3`
+  - LotoMada / main: `03f3ba21753a6a0454270eef983c438e6b8e83bf`
+  - DominoMada / main: `31481559c78c421ace5237b0275d595223981707`
+  - PC-Free / main: `e66dde7383ea93beb20ab398db9ad86f116cb9cc`
+- PASS — current open PR inventory reread. mega-project-apps #3/#7/#9 remain draft; #6 remains non-draft; #2/#4/#5/#8 remain draft. LudoMada active performance/capture chain #235–#226 remains open/draft; #233 and #230–#228 remain open/draft; older open non-draft PRs include #155/#152/#151/#144/#135/#126/#102/#73. Nanoumada #13 draft and #14 non-draft. Nanou Browser #1/#2 draft; #2 still targets Android `android-alternative`. RamiMada/LotoMada/DominoMada #1/#3 draft and #2 non-draft; PC-Free #2 draft. No PR was merged or rebased.
+- PASS — mega-project-apps central PR #3 remains OPEN / DRAFT / UNMERGED; its head advances only when this status-branch documentation commit is written.
+
+### GitHub Actions — new evidence and reused failures
+
+- PASS — LudoMada latest scheduled runtime-watch [run #46216935339](https://github.com/pascalnanousympathie-alt/LudoMada/actions/runs/46216935339), 2026-11-29T02:40:59Z, exact main `158d77d3`, job `141203055926`: all three steps completed successfully. Job log confirms canonical public MCP health/readiness checks, MCP initialize and `tools/list`, and invalid OAuth transaction rejection with HTTP 400 `invalid_request`; the deliberately unconfigured auto deployment returned expected HTTP 503 / `ready=false`, while MCP initialize/tools-list passed and OAuth returned expected `service_not_configured`. This is a control-plane canary, not APK/gameplay/FPS evidence.
+- PASS — mega-project-apps latest exact status-head runs remain [ACEP #46114193624](https://github.com/pascalnanousympathie-alt/mega-project-apps/actions/runs/46114193624) and [Security Audit #46114193925](https://github.com/pascalnanousympathie-alt/mega-project-apps/actions/runs/46114193925), both PASS on `30a66c7158771c5e8f0296c97115723d49c9e94b` on 2026-11-28. No newer mega-project-apps run appeared in the current Actions listing.
+- UNDIAGNOSED — the previously inspected mega-project-apps ACEP failure #45765238483 remains historical evidence: executed `npm run ci:gate` → `npm test` → `tests/users.test.js`, child exit 1, assertion/stack unavailable. No new run or diagnostic route changed its diagnosis.
+- BLOCKED — main Gitleaks failure #45296761797 remains tied to exactly three `generic-api-key` findings on deterministic test idempotency fixtures in `tests/crypto-ledger.test.js` (lines 25, 51, 56; original commit `d812c618d544d6755f9203b71ff2548543866320`). Reuse existing exact-fingerprint PR #9 at head `b89c77a589fa88e974837b6e92decc68c6c28f62`; it already has the narrow allowlist and its exact-head GitHub ACEP/Security runs passed. PR #9 remains draft pending owner review. Separate Buildkite Security #405 still has Gitleaks/Trivy failures with previously recorded HTTP 403 log access; no new authorized Buildkite route appeared. Do not duplicate PR #9's fix.
+- UNDIAGNOSED — Nanou Browser Agent PR CI #45757890555 remains the only known agent PR failure: prior exact job had `steps=[]` and log retrieval returned BlobNotFound/404. No new agent run/source change appeared; no assertion or first failing command can be identified. Do not classify this as Android build failure, application failure or billing.
+- PASS — Nanoumada latest workflow [#46131409007](https://github.com/pascalnanousympathie-alt/nanoumada/actions/runs/46131409007) on 2026-11-28 passed scheduled stale-issue maintenance only; it is not app build/test CI.
+- REUSED — Nanou Browser agent push CI #45757884441 passed on the unchanged agent head; Android CI #39162120214 remains the old 2026-10-18 evidence. No new Android APK build was run.
+- REUSED — RamiMada #45296507484, LotoMada #45296479585, DominoMada #45296562781 and PC-Free #45296327940 remain latest relevant main Security Audits (2026-11-24), all successful. No source changes or newer runs justified repeating these suites.
+- BLOCKED — LudoMada latest gameplay evidence remains the 2026-11-25 APK/Ramus/framebuffer set #45631563486/#45631563371/#45631563332. No new gameplay capture exists; prior 11.05 FPS and 100.62 ms frame-interval P95 are diagnostic only. Keep 120 FPS acceptance BLOCKED and continue to use Ramus for APK/performance testing; do not use Honor 8X as a test device.
+
+### Vercel production deployment and runtime-error metadata
+
+- PASS — Vercel team `nanou3` / `team_W5tWyzqCr6IKkwDCWUCUT4gH` and project catalog were re-read. Latest production deployment records:
+  - Mada Commander auto/fail-closed: READY, `dpl_4YnMfsrE86PeXjNf1VseZp1ZfgvT`, source LudoMada main `158d77d3`, created 2026-11-01T19:47:37Z.
+  - Mada Commander public MCP: READY, `dpl_8kUAkAshjsGJdx6fvqz3k93oJh4q`, source `f8bf6ad3159a4bb956a44b59e2f0c76d0f7ec246`, created 2026-10-13T08:46:37Z.
+  - Personal-controller UI: READY, `dpl_FzcDcYA9wmXzn5Y2AX9jdAgKnofN`, created 2026-10-09T04:00:40Z.
+  - Nanoumada: READY, `dpl_3ARF5uGjmpH356JWQXWXjUbUYAXf`, source main `7acac603`, created 2026-10-18T18:38:20Z.
+  - `nanou-browser-ci-lab`: no production deployment records.
+- BLOCKED — Mada Commander auto/fail-closed runtime query reports 6 error groups/24h, all `/api/router` Google-start / `database_ready` HTTP 503. Latest samples at 2026-11-29T02:41:09Z correlate exactly with Ludo runtime-watch #46216935339, whose log deliberately asserts HTTP 503 and `ready=false` for the unconfigured auto deployment; the canary passed. Treat these as expected fail-closed probes, not a newly verified outage. Production DB/OAuth readiness remains owner-approval blocked.
+- PASS — Mada Commander public MCP and personal-controller UI each report 0 runtime error groups/24h; both latest production deployments remain READY. The UI does not verify the separate personal local-controller process.
+- PASS — Nanoumada latest production deployment remains READY on main `7acac603`; runtime query returned no errors in 24h.
+
+### Nanou Browser web-agent Render monitoring (Android and Nanoumada remain separate)
+
+- PASS — Render `get_service` resolved the exact service name `nanou-browser`, ID `srv-dbd317jncjis73e3s0pg`, repository `pascalnanousympathie-alt/nanou-browser`, branch `feat/cloud-browser-agent-mcp`, public domain `https://nanou-browser.onrender.com`, health path `/healthz`, free plan, `suspended=not_suspended`, `autoDeploy=no`. Latest deployment listing reports `dep-dc3rltm1egvs73eicbug` LIVE on commit `b65a2f700eb8cc434ed94f76cefadafa6b67113e`; deployment was created 2026-11-26T04:52:06Z and last updated 2026-11-28T15:00:30Z.
+- UNVERIFIED — read-only navigation/GET to the exact `/healthz` URL through the connected Opera Browser Connector reached Render's free-service wake-up interstitial (`APPLICATION LOADING`); it did not return health JSON during this run. No `status`, `api_key_configured` or `active_runs` fields were obtained. This is not a verified application failure or recovery; previous 2026-11-28 health JSON remains historical evidence only. No repeat alert unless a later run proves a state change.
+- UNVERIFIED/BLOCKED — no authorized Termux/PRoot computer was available in the current tool session; Grok MCP doctor/handshake and tool discovery were not attempted. Do not classify the local MCP as failed. No secret/env access, restart, Render setting change or redeploy occurred.
+
+### Mada Commander local controller, fallbacks and safety
+
+- UNVERIFIED/BLOCKED — public MCP and Vercel personal-controller UI are separate from the personal local Termux controller. No authorized local Termux/PRoot session was available to verify its process/heartbeat; no Desktop Commander command was issued and no quota was consumed.
+- BLOCKED — no authenticated CircleCI execution route was available in the connected tool inventory; existing CircleCI PRs/configuration are not proof of an authorized runner. No CircleCI dispatch or Vercel preview was needed because no source patch was made.
+- PASS — no source-code patch, merge, production deployment/promotion, payment/wallet/DB/OAuth mutation, secret read/rotation, security-gate weakening or destructive action occurred. No Railway, TinyFish or Desktop Commander was used; noVNC was not restarted. No local worktree was accessed or mutated.
+
+### Next actions
+
+- Owner review PR #9; retain its exact-fingerprint allowlist and do not duplicate it. Obtain authorized read-only Buildkite #405 logs before diagnosing its separate scanner failures.
+- Keep LudoMada 120 FPS BLOCKED until a repeatable same-build/same-scene Ramus capture isolates GPU execution versus presentation/scheduling; no speculative renderer patch.
+- Keep Mada Commander production DB/OAuth readiness blocked until explicit owner approval; preserve the public MCP, UI and local controller boundaries.
+- Recheck Nanou Browser `/healthz` only through a newly available read-only route after the current Render wake-up interstitial; run Grok MCP doctor only when an authorized Termux/PRoot computer is actually connected.
+- Do not start CI solely because this documentation entry advances the central status branch.
